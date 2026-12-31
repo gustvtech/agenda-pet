@@ -1,0 +1,29 @@
+{
+  "name": "agenda-pet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gest\u00e3o para pet shops e cl\u00ednicas veterin\u00e1rias pequenas",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@agenda-pet/web",
+    "dev:api": "npm run start:dev --workspace=@agenda-pet/api",
+    "build": "npm run build --workspace=@agenda-pet/api && npm run build --workspace=@agenda-pet/web",
+    "lint": "eslint .",
+    "test": "npm run test --workspace=@agenda-pet/api && npm run test --workspace=@agenda-pet/web",
+    "typecheck": "npm run typecheck --workspace=@agenda-pet/api && npm run typecheck --workspace=@agenda-pet/web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.0.0",
+    "globals": "^16.0.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.0.0"
+  }
+}

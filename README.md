@@ -2,7 +2,9 @@
 
 > Gestão simples para pet shops e clínicas veterinárias pequenas: agenda de serviços, estoque com validade e lembretes para o tutor.
 
-**Status:** 🚧 Em desenvolvimento (na fila, após o FluxoClaro)
+[![CI](https://github.com/gustvtech/agenda-pet/actions/workflows/ci.yml/badge.svg)](https://github.com/gustvtech/agenda-pet/actions/workflows/ci.yml)
+
+**Status:** 🚧 Em desenvolvimento — scaffold (api + web), CI e regra de conflito de agenda prontos
 
 ## O problema
 
@@ -28,12 +30,38 @@ O AgendaPet junta agenda, cadastro de pets/tutores e estoque num lugar só, com 
 | Frontend | React + TypeScript + Vite |
 | Backend | NestJS (Node.js + TypeScript) |
 | Banco de dados | PostgreSQL |
-| Testes | Jest |
+| Testes | Vitest |
 | CI | GitHub Actions |
 
 ## Como rodar
 
-> Em construção. Quando o MVP estiver pronto, esta seção terá o passo a passo (`docker compose up` + `npm run dev`).
+Pré-requisitos: Node.js 22+ e npm. Docker é opcional (sobe PostgreSQL + API).
+
+```bash
+npm install
+npm run dev:api   # API NestJS em http://localhost:3000/api/health
+npm run dev       # frontend Vite em http://127.0.0.1:5173 (proxy /api)
+```
+
+Com Docker:
+
+```bash
+docker compose up --build   # PostgreSQL 17 + API
+```
+
+Qualidade:
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+Estrutura: monorepo com workspaces npm — `apps/api` (NestJS) e `apps/web`
+(React + Vite). A regra de conflito de horários da agenda já vive em
+`apps/api/src/scheduling/` com testes; cadastro de tutores/pets e a agenda
+em si são as próximas etapas do [roadmap](docs/ROADMAP.md).
 
 ## Roadmap
 
