@@ -2,7 +2,8 @@
 
 ## Fase 0 — Fundação
 - [x] Definir problema e escopo
-- [ ] Scaffold (api + web) com Docker Compose e CI
+- [x] Scaffold (api + web) com Docker Compose e CI
+- [x] Regra de conflito de horários da agenda (com testes)
 
 ## Fase 1 — Agenda
 - [ ] Cadastro de tutores e pets
